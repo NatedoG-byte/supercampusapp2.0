@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Life App - Calendar</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="calendar">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Campus App</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">Campus Events</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="calendar.html">Calendar / Reminders</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container my-4">
+    <h1 class="mb-3">Calendar & Homework Reminders</h1>
+    <p class="text-muted">
+        Click a day to add assignments or events. Data is saved in your browser using
+        <code>localStorage</code>.
+    </p>
+
+    <div class="row g-4">
+        <!-- Calendar column -->
+        <div class="col-lg-6">
+            <div class="cal-controls mb-2">
+                <select id="calMonth" class="form-select w-auto"></select>
+                <input id="calYear" type="number" class="form-control w-auto">
+                <button id="todayBtn" class="btn btn-outline-secondary btn-sm">
+                    Today
+                </button>
+            </div>
+
+            <!-- Interactive calendar grid  -->
+            <div id="calendarGrid" class="calendar-grid"></div>
+        </div>
+
+        <!-- Day events + API placeholder column -->
+        <div class="col-lg-6">
+            <div class="day-panel">
+                <h3 id="selectedDateTitle">Select a day</h3>
+                <ul id="dayEvents"></ul>
+
+                <div class="add-event mt-2">
+                    <input id="eventTitle"
+                           type="text"
+                           class="form-control"
+                           placeholder="Assignment / event name">
+                    <button id="addEventBtn" class="btn btn-primary">
+                        Add
+                    </button>
+                </div>
+
+                <hr>
+
+                <!-- API INTEGRATION PLACEHOLDER  -->
+                <p class="small text-muted mt-2">
+                    API integration in progress: this button will later sync events with
+                    Google Calendar using the Google Calendar API.
+                </p>
+                <button id="googleSyncBtn" class="btn btn-outline-dark btn-sm">
+                    Connect to Google Calendar (placeholder)
+                </button>
+                <div id="googleStatus" class="mt-2 small text-muted"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="py-4 bg-dark text-light text-center">
+    <div class="container">
+        <small>&copy; 2025 Campus Life App. All rights reserved.</small>
+    </div>
+</footer>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script src="script.js"></script>
+</body>
+</html>
